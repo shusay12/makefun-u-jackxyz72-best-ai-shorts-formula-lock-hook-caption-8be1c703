@@ -5,6 +5,7 @@ Writes the formula (278 chars, within the 1-280 gate) to /output/entry.txt.
 Deterministic: the same text on every run. Standard library only, no network.
 """
 
+import os
 from pathlib import Path
 
 ENTRY = (
@@ -17,7 +18,9 @@ ENTRY = (
 
 
 def main() -> None:
-    out = Path("/output/entry.txt")
+    # Gate check, enforced at runtime: 1-280 UTF-8 chars, non-blank.
+    assert 1 <= len(ENTRY.encode("utf-8")) <= 280, "entry outside 1-280 char gate"
+    out = Path(os.environ.get("ENTRY_OUT", "/output/entry.txt"))
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(ENTRY, encoding="utf-8")
 
